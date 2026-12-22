@@ -1,0 +1,30 @@
+.workspace-intro {
+  margin-bottom: 29px;
+}
+
+.workspace-intro h1 {
+  font-size: clamp(2.25rem, 5vw, 3.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.057em;
+  font-weight: 720;
+}
+
+.workspace-intro p {
+  max-width: 40rem;
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 1.045rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+@media (max-width: 600px) {
+  .workspace-intro {
+    margin-bottom: 23px;
+    padding-inline: 2px;
+  }
+
+  .workspace-intro p {
+    font-size: 0.975rem;
+  }
+}

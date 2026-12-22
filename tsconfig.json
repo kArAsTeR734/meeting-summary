@@ -14,5 +14,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["api", "server", "shared", "src", "tests", "vite.config.ts", "playwright.config.ts"]
+  "include": ["api", "server", "src", "vite.config.ts", "playwright.config.ts"]
 }

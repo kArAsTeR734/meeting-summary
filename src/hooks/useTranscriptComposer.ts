@@ -1,8 +1,13 @@
 import { useRef, useState } from 'react'
-import type { FormEvent } from 'react'
-import { apiErrorMessages } from '../../shared/api'
-import { exampleTranscript } from '../data/exampleTranscript'
+import type { SubmitEvent } from 'react'
+import { apiErrorMessages } from '../shared/api/errorCodes'
 import type { Exchange } from '../types/chat'
+
+const exampleTranscript = `Оля: Первую версию выпускаем в пятницу. Договорились?
+Аня: Да. Я возьму макет главной страницы.
+Оля: Борис, проверь, пожалуйста, форму регистрации.
+Борис: Хорошо, я проверю форму.
+Оля: Спасибо. После выпуска соберём обратную связь от команды.`
 
 export function useTranscriptComposer(
   submit: (transcript: string) => Promise<boolean>,
@@ -20,7 +25,7 @@ export function useTranscriptComposer(
     setValidationMessage('')
   }
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const field = textareaRef.current
     if (!field) return

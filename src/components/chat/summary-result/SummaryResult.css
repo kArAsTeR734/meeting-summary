@@ -1,0 +1,40 @@
+.summary-result {
+  padding: 16px 18px;
+  border: 1px solid var(--faint);
+  border-radius: 14px 14px 14px 4px;
+  background: #fdfcff;
+}
+
+.summary-result h3 {
+  margin-bottom: 6px;
+  font-size: 1.02rem;
+  letter-spacing: -0.017em;
+}
+
+.summary-text {
+  white-space: pre-wrap;
+}
+
+.result-tasks {
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid var(--faint);
+}
+
+.task-list {
+  display: grid;
+  gap: 7px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.task-empty {
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .summary-result {
+    padding-inline: 13px;
+  }
+}

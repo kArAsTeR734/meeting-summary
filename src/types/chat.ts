@@ -1,5 +1,5 @@
-import type { ApiErrorCode } from '../../shared/api'
-import type { MeetingSummary } from '../../shared/summary'
+import type { ApiErrorCode } from '../shared/api/errorCodes'
+import type { MeetingSummary } from '../shared/summary/types'
 
 export type ExchangeOutcome =
   | { status: 'processing' }

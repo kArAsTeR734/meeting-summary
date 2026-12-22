@@ -1,5 +1,5 @@
-import type { ApiErrorCode } from '../shared/api.js'
-import { isRecord } from '../shared/summary.js'
+import type { ApiErrorCode } from '../src/shared/api/errorCodes.js'
+import { isRecord } from '../src/shared/utils/isRecord.js'
 import { summarizeWithSimpleClaw, SummaryProviderError } from './simpleclaw.js'
 import type { SimpleClawConfig } from './simpleclaw.js'
 

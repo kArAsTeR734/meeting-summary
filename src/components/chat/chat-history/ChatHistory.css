@@ -1,0 +1,29 @@
+.chat-history {
+  min-height: 262px;
+  max-height: min(52vh, 32rem);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-color: #d1c7e4 transparent;
+}
+
+.chat-history:focus-visible {
+  outline-offset: -3px;
+}
+
+.chat-exchanges {
+  display: grid;
+  gap: 23px;
+  margin: 0;
+  padding: 22px 23px;
+  list-style: none;
+}
+
+@media (max-width: 600px) {
+  .chat-history {
+    min-height: 213px;
+  }
+
+  .chat-exchanges {
+    padding: 14px 12px;
+  }
+}

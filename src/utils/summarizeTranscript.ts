@@ -1,5 +1,7 @@
-import { isApiErrorCode, summarizePath } from '../../shared/api'
-import { isMeetingSummary, isRecord } from '../../shared/summary'
+import { isApiErrorCode } from '../shared/api/errorCodes'
+import { summarizePath } from '../shared/api/summarizePath'
+import { isMeetingSummary } from '../shared/summary/utils/isMeetingSummary'
+import { isRecord } from '../shared/utils/isRecord'
 import type { ExchangeOutcome } from '../types/chat'
 
 type SummaryOutcome = Exclude<ExchangeOutcome, { status: 'processing' }>

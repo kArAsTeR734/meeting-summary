@@ -1,5 +1,6 @@
-import { isMeetingSummary, isRecord } from '../shared/summary.js'
-import type { MeetingSummary } from '../shared/summary.js'
+import type { MeetingSummary } from '../src/shared/summary/types.js'
+import { isMeetingSummary } from '../src/shared/summary/utils/isMeetingSummary.js'
+import { isRecord } from '../src/shared/utils/isRecord.js'
 import { summaryPrompt } from './summary-prompt.js'
 
 const completionsUrl = 'https://simple-claw.ru/v1/chat/completions'

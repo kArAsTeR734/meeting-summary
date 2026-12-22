@@ -1,0 +1,13 @@
+.workspace {
+  max-width: 1016px;
+  margin-inline: auto;
+  padding: 56px max(24px, env(safe-area-inset-right))
+    max(34px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+}
+
+@media (max-width: 600px) {
+  .workspace {
+    padding-top: 33px;
+    padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
+  }
+}

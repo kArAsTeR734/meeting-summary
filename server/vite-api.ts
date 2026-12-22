@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { text } from 'node:stream/consumers'
 import type { Plugin } from 'vite'
-import { summarizePath } from '../shared/api.ts'
+import { summarizePath } from '../src/shared/api/summarizePath.ts'
 import type { SimpleClawConfig } from './simpleclaw.ts'
 import { apiError, handleSummarize } from './summarize-handler.ts'
 

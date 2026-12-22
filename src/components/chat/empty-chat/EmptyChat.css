@@ -1,0 +1,103 @@
+.empty-chat {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 262px;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.empty-chat h3 {
+  font-size: 1.22rem;
+  letter-spacing: -0.022em;
+}
+
+.empty-chat p {
+  max-width: 26rem;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.925rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.empty-illustration {
+  position: relative;
+  width: 126px;
+  height: 99px;
+  margin-bottom: 13px;
+  background: radial-gradient(ellipse at 50% 54%, #f0e9ff 8%, #f8f4ff 52%, transparent 72%);
+}
+
+.illustration-sheet {
+  position: absolute;
+  width: 48px;
+  height: 62px;
+  border: 1px solid #d5c6f3;
+  border-radius: 9px;
+}
+
+.illustration-sheet-back {
+  top: 17px;
+  left: 28px;
+  background: #eae0ff;
+  transform: rotate(-15deg);
+}
+
+.illustration-sheet-front {
+  top: 20px;
+  left: 46px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 13px 10px;
+  background: #fcfaff;
+  box-shadow: 0 4px 10px rgb(90 56 160 / 12%);
+  transform: rotate(10deg);
+}
+
+.illustration-sheet-front i {
+  height: 3px;
+  border-radius: 4px;
+  background: #d3c3f6;
+}
+
+.illustration-sheet-front i:first-child {
+  width: 14px;
+  background: #a488e4;
+}
+
+.illustration-sheet-front i:last-child {
+  width: 19px;
+}
+
+.illustration-check {
+  position: absolute;
+  top: 59px;
+  left: 76px;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  color: #fff;
+  background: #7856cb;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.illustration-spark {
+  position: absolute;
+  top: 13px;
+  right: 12px;
+  color: #9c79e4;
+  font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+  .empty-chat {
+    min-height: 213px;
+    padding-inline: 16px;
+  }
+}
