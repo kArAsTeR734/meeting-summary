@@ -12,7 +12,7 @@
 - `src/app` — `main.tsx` запускает приложение, `App.tsx` собирает `AppHeader` и `Workspace`.
 - `src/components/workspace` — `Workspace`, его вводный блок и подвал. `Workspace` размещает `ChatPanel` между ними.
 - `src/components/chat` — панель, история, форма расшифровки, сообщения и задачи.
-- `src/shared/ui` — общие компоненты `Button` и `Spinner`. Держите CSS рядом с компонентом. Общие правила страницы, цвета и типографика находятся в `src/styles/base.css`.
+- `src/shared/ui` — общие компоненты `Button` и `Spinner`. Держите CSS рядом с компонентом. Общие правила страницы, цвета и типографика находятся в `src/styles/index.css`.
 - `src/hooks` — состояние, работа формы и прокрутка чата. Готовый пример хранится в `useTranscriptComposer.ts`.
 - `src/utils` — клиентский HTTP-вызов и вспомогательные функции.
 - `src/shared/api` — адрес API и коды ошибок. `src/shared/summary/types.ts` задаёт типы результата, а `src/shared/summary/utils` проверяет данные. `src/shared/utils` содержит проверки общего назначения.
