@@ -1,0 +1,6 @@
+.env*
+!.env.example
+.idea/
+dist/
+playwright-report/
+test-results/
