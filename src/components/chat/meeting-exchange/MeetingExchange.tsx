@@ -20,14 +20,15 @@ export function MeetingExchange({ exchange, isProcessing, responseRef, onRetry, 
   return (
     <article className="exchange" aria-label="Обработка встречи">
       <section className="transcript-message">
-        <h3>Вы · Расшифровка</h3>
+        <h2>Вы · Расшифровка</h2>
         <p>{transcript}</p>
       </section>
 
       <div className="assistant-message" ref={responseRef}>
         {outcome.status === 'processing' && (
           <div className="message-loading" aria-hidden="true">
-            <Spinner /> Готовим итоги…
+            <Spinner />
+            Готовим итоги…
           </div>
         )}
 
@@ -35,7 +36,7 @@ export function MeetingExchange({ exchange, isProcessing, responseRef, onRetry, 
 
         {outcome.status === 'failed' && (
           <div className="message-error">
-            <h3>Не удалось обработать встречу</h3>
+            <h2>Не удалось обработать встречу</h2>
             <p role="alert">{apiErrorMessages[outcome.code]}</p>
             <div className="message-actions">
               <Button variant="secondary" disabled={isProcessing} onClick={() => onRetry(exchange)}>

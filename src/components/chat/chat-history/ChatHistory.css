@@ -1,5 +1,4 @@
 .chat-history {
-  min-height: 262px;
   max-height: min(52vh, 32rem);
   overflow-y: auto;
   overscroll-behavior-y: contain;
@@ -19,10 +18,6 @@
 }
 
 @media (max-width: 600px) {
-  .chat-history {
-    min-height: 213px;
-  }
-
   .chat-exchanges {
     padding: 14px 12px;
   }

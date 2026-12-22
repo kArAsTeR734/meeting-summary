@@ -9,8 +9,8 @@ export function useMeetingChat() {
   const nextId = useRef(0)
   const lastRequestedExchange = exchanges.find((entry) => entry.id === lastRequestedId)
 
-  async function processTranscript(transcript: string, retryId?: number): Promise<boolean> {
-    if (inFlight.current) return false
+  function processTranscript(transcript: string, retryId?: number): Promise<boolean> | undefined {
+    if (inFlight.current) return
 
     inFlight.current = true
     const id = retryId ?? ++nextId.current
@@ -20,13 +20,14 @@ export function useMeetingChat() {
       ? [...previous, exchange]
       : previous.map((entry) => entry.id === id ? exchange : entry))
 
-    try {
-      const outcome = await summarizeTranscript(transcript)
-      setExchanges((previous) => previous.map((entry) => entry.id === id ? { ...entry, outcome } : entry))
-      return outcome.status === 'completed'
-    } finally {
-      inFlight.current = false
-    }
+    return summarizeTranscript(transcript)
+      .then((outcome) => {
+        setExchanges((previous) => previous.map((entry) => entry.id === id ? { ...entry, outcome } : entry))
+        return outcome.status === 'completed'
+      })
+      .finally(() => {
+        inFlight.current = false
+      })
   }
 
   return {

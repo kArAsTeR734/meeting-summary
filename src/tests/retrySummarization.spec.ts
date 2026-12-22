@@ -61,3 +61,64 @@ for (const failure of failures) {
     expect(simpleClaw.calls[0]).toEqual(simpleClaw.calls[1])
   })
 }
+
+test('сбой и повтор первой встречи сохраняют черновик второй', async ({ page, simpleClaw }) => {
+  let releaseResponse = () => {}
+  const holdResponse = new Promise<void>((resolve) => {
+    releaseResponse = resolve
+  })
+  simpleClaw.replies.push(async (response) => {
+    await holdResponse
+    respondJson(response, 503, { error: 'unavailable' })
+  })
+  simpleClaw.replies.push((response) => respondWithSummary(response, result))
+  const nextDraft = 'Борис: Подготовлю отчёт.'
+
+  await page.goto('/')
+  try {
+    await submitTranscript(page, transcript)
+    await expect(transcriptField(page)).toHaveValue('')
+    await transcriptField(page).fill(nextDraft)
+  } finally {
+    releaseResponse()
+  }
+
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expect(transcriptField(page)).toHaveValue(nextDraft)
+  await page.getByRole('button', { name: 'Повторить обработку' }).click()
+  await expect(page.getByText(result.summary)).toBeVisible()
+  await expect(transcriptField(page)).toHaveValue(nextDraft)
+  expect(simpleClaw.calls).toHaveLength(2)
+  expect(simpleClaw.calls[0]).toEqual(simpleClaw.calls[1])
+})
+
+test('редактирование слишком длинной расшифровки требует подтверждения замены нового черновика', async ({ page, simpleClaw }) => {
+  let releaseResponse = () => {}
+  const holdResponse = new Promise<void>((resolve) => {
+    releaseResponse = resolve
+  })
+  simpleClaw.replies.push(async (response) => {
+    await holdResponse
+    respondJson(response, 413, { error: 'too large' })
+  })
+  const nextDraft = 'Борис: Подготовлю отчёт.'
+  const field = transcriptField(page)
+
+  await page.goto('/')
+  try {
+    await submitTranscript(page, transcript)
+    await field.fill(nextDraft)
+  } finally {
+    releaseResponse()
+  }
+
+  const edit = page.getByRole('button', { name: 'Редактировать текст' })
+  page.once('dialog', (dialog) => dialog.dismiss())
+  await edit.click()
+  await expect(field).toHaveValue(nextDraft)
+
+  page.once('dialog', (dialog) => dialog.accept())
+  await edit.click()
+  await expect(field).toHaveValue(transcript)
+  await expect(field).toBeFocused()
+})

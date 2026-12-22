@@ -26,8 +26,15 @@ export function useChatScroll(lastRequestedExchange: Exchange | undefined) {
     // Keep the response heading visible without jumping away from older messages.
     const roomAboveResponse = bounds.top - viewport.top - responseInset
     const overflowBelow = bounds.bottom - viewport.bottom + responseInset
-    if (bounds.top >= viewport.bottom || roomAboveResponse <= 0 || overflowBelow <= 0) return
-    history.scrollTop += Math.min(overflowBelow, roomAboveResponse)
+    if (bounds.top < viewport.bottom && roomAboveResponse > 0 && overflowBelow > 0) {
+      history.scrollTop += Math.min(overflowBelow, roomAboveResponse)
+    }
+
+    // On short screens the page can clip a response that is visible inside the history.
+    const visibleResponse = response.getBoundingClientRect()
+    if (viewport.top < 0 && viewport.bottom > 0 && visibleResponse.top < 0 && visibleResponse.bottom > 0) {
+      response.scrollIntoView({ block: 'start', inline: 'nearest' })
+    }
   }, [lastRequestedExchange])
 
   return { historyRef, responseRef }

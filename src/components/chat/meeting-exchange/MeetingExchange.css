@@ -16,7 +16,7 @@
   background: #f6f0ff;
 }
 
-.transcript-message h3 {
+.transcript-message h2 {
   margin-bottom: 4px;
   color: #5d398f;
   font-size: 0.8rem;
@@ -52,7 +52,7 @@
   background: #fff8fa;
 }
 
-.message-error h3 {
+.message-error h2 {
   margin-bottom: 6px;
   font-size: 1.02rem;
   letter-spacing: -0.017em;

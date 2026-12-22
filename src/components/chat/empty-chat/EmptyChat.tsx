@@ -9,8 +9,7 @@ export function EmptyChat() {
         <span className="illustration-check">✓</span>
         <span className="illustration-spark">✦</span>
       </div>
-      <h3>Здесь появятся итоги</h3>
-      <p>После обработки резюме и задачи появятся под расшифровкой.</p>
+      <h2>Здесь появятся итоги</h2>
     </div>
   )
 }

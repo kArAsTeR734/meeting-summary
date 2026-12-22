@@ -6,11 +6,11 @@ export function SummaryResult({ result }: { result: MeetingSummary }) {
   return (
     <div className="summary-result">
       <section>
-        <h3>Резюме встречи</h3>
+        <h2>Резюме встречи</h2>
         <p className="summary-text">{result.summary}</p>
       </section>
       <section className="result-tasks">
-        <h3>Задачи</h3>
+        <h2>Задачи</h2>
         {result.tasks.length ? (
           <ul className="task-list">
             {result.tasks.map((task, index) => <TaskItem key={index} task={task} />)}

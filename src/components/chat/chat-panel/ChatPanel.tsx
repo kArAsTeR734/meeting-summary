@@ -6,14 +6,10 @@ import './ChatPanel.css'
 
 export function ChatPanel() {
   const { exchanges, lastRequestedExchange, isProcessing, submit, retry } = useMeetingChat()
-  const composer = useTranscriptComposer(submit, retry)
+  const composer = useTranscriptComposer({ isProcessing, submit, retry })
 
   return (
-    <section className="chat-panel" aria-labelledby="chat-title">
-      <div className="chat-panel-heading">
-        <span className="chat-symbol" aria-hidden="true" />
-        <h2 id="chat-title">Чат</h2>
-      </div>
+    <section className="chat-panel" aria-label="Обработка расшифровок">
       <ChatHistory
         exchanges={exchanges}
         lastRequestedExchange={lastRequestedExchange}

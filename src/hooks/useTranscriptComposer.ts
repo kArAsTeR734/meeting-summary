@@ -1,7 +1,9 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { apiErrorMessages } from '../shared/api/errorCodes'
 import type { Exchange } from '../types/chat'
+import { resizeTextarea } from '../utils/resizeTextarea'
+import { useAutosizeTextarea } from './useAutosizeTextarea'
 
 const exampleTranscript = `Оля: Первую версию выпускаем в пятницу. Договорились?
 Аня: Да. Я возьму макет главной страницы.
@@ -9,18 +11,32 @@ const exampleTranscript = `Оля: Первую версию выпускаем 
 Борис: Хорошо, я проверю форму.
 Оля: Спасибо. После выпуска соберём обратную связь от команды.`
 
-export function useTranscriptComposer(
-  submit: (transcript: string) => Promise<boolean>,
-  retry: (exchange: Exchange) => Promise<boolean>,
-) {
-  const textareaRef = useRef<HTMLTextAreaElement>(null)
+type TranscriptComposerOptions = {
+  isProcessing: boolean
+  submit: (transcript: string) => Promise<boolean> | undefined
+  retry: (exchange: Exchange) => Promise<boolean> | undefined
+}
+
+function setDraft(field: HTMLTextAreaElement, draft: string) {
+  field.value = draft
+  resizeTextarea(field)
+}
+
+async function restoreOnFailure(field: HTMLTextAreaElement, draft: string, attempt: Promise<boolean>) {
+  if (!(await attempt) && !field.value) setDraft(field, draft)
+}
+
+export function useTranscriptComposer({ isProcessing, submit, retry }: TranscriptComposerOptions) {
+  const textareaRef = useAutosizeTextarea()
   const [validationMessage, setValidationMessage] = useState('')
 
   function fillTranscript(transcript: string) {
     const field = textareaRef.current
     if (!field) return
+    if (field.value && field.value !== transcript
+      && !window.confirm('Заменить текущий черновик?')) return
 
-    field.value = transcript
+    setDraft(field, transcript)
     field.focus()
     setValidationMessage('')
   }
@@ -28,7 +44,7 @@ export function useTranscriptComposer(
   async function onSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const field = textareaRef.current
-    if (!field) return
+    if (!field || isProcessing) return
 
     const draft = field.value
     const transcript = draft.trim()
@@ -38,24 +54,37 @@ export function useTranscriptComposer(
       return
     }
 
-    const completed = await submit(transcript)
-    if (completed && field.value === draft) field.value = ''
+    const attempt = submit(transcript)
+    if (!attempt) return
+
+    setDraft(field, '')
+    setValidationMessage('')
+    await restoreOnFailure(field, draft, attempt)
   }
 
   async function retryExchange(exchange: Exchange) {
     const field = textareaRef.current
-    const draft = field?.value
-    const completed = await retry(exchange)
-    if (completed && field && field.value === draft && draft?.trim() === exchange.transcript) {
-      field.value = ''
-    }
+    if (!field) return
+
+    const attempt = retry(exchange)
+    if (!attempt) return
+
+    const draftMatches = field.value.trim() === exchange.transcript
+    const originalDraft = draftMatches ? field.value : exchange.transcript
+    if (draftMatches) setDraft(field, '')
+    setValidationMessage('')
+    await restoreOnFailure(field, originalDraft, attempt)
   }
 
   return {
     controls: {
       textareaRef,
       validationMessage,
-      onChange: () => setValidationMessage(''),
+      onChange: () => {
+        const field = textareaRef.current
+        if (field) resizeTextarea(field)
+        setValidationMessage('')
+      },
       onExample: () => fillTranscript(exampleTranscript),
       onSubmit,
     },

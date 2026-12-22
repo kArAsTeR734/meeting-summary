@@ -7,18 +7,9 @@
   text-align: center;
 }
 
-.empty-chat h3 {
+.empty-chat h2 {
   font-size: 1.22rem;
   letter-spacing: -0.022em;
-}
-
-.empty-chat p {
-  max-width: 26rem;
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 0.925rem;
-  line-height: 1.5;
-  text-wrap: pretty;
 }
 
 .empty-illustration {
